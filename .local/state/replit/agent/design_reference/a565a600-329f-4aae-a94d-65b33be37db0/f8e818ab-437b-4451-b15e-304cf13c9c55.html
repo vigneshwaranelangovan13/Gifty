@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marriage Gift List - Create the perfect gift list for your wedding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'wedding-blue': '#2563EB',
+                        'wedding-pink': '#EC4899',
+                        'soft-gray': '#F8FAFC',
+                        'medium-gray': '#64748B',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(-5px)' },
+                            '50%': { transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans bg-white text-gray-900 leading-relaxed">
+
+    <!-- @COMPONENT: Header [navigation with CTA buttons] -->
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-wedding-blue">Marriage Gift List</h1>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="text-gray-600 hover:text-wedding-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">How it works</a>
+                        <a href="#" class="text-gray-600 hover:text-wedding-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Popular gifts</a>
+                        <a href="#" class="text-gray-600 hover:text-wedding-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Find a list</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-wedding-blue text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300 shadow-sm">
+                        Get Started
+                    </button>
+                    <button class="md:hidden text-gray-600 hover:text-wedding-blue">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero [main hero section with CTA] -->
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-soft-gray to-white py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-up">
+                    <div class="inline-flex items-center px-4 py-2 bg-wedding-pink/10 rounded-full text-wedding-pink text-sm font-medium mb-6">
+                        <i class="fas fa-heart mr-2"></i>
+                        Try it out first and if you like it sign up for free 🎉
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                        Create the perfect 
+                        <span class="text-wedding-blue">gift list</span> 
+                        for your wedding
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Add any item from any online store. Free to use. Simple to set up.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                        <button data-event="click:startList" class="bg-wedding-blue text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            <i class="fas fa-list-ul mr-2"></i>
+                            Start your list
+                        </button>
+                        <button data-event="click:findList" class="border-2 border-wedding-blue text-wedding-blue px-8 py-4 rounded-lg font-semibold hover:bg-wedding-blue hover:text-white transition-all duration-300">
+                            <i class="fas fa-search mr-2"></i>
+                            Find a gift list
+                        </button>
+                    </div>
+                    
+                    <p class="text-sm text-gray-500 flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        No signup required
+                    </p>
+                </div>
+                
+                <div class="relative animate-fade-in">
+                    <!-- A joyful couple walking down the aisle after their wedding ceremony, with the bride in a flowing white dress holding a bouquet and the groom in a blue tartan kilt, surrounded by white drapes and confetti -->
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Happy couple walking down the aisle after wedding ceremony" 
+                         class="rounded-2xl shadow-2xl w-full h-auto">
+                    <div class="absolute -top-4 -left-4 w-20 h-20 bg-wedding-pink/20 rounded-full blur-xl animate-bounce-gentle"></div>
+                    <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-wedding-blue/20 rounded-full blur-lg animate-bounce-gentle delay-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero -->
+
+    <!-- @COMPONENT: PopularGifts [showcase of popular gift items] -->
+    <!-- Popular Gifts Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Popular Wedding Gifts</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Be inspired by our most popular gift requests from thousands of happy couples
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+                <!-- Gift Item 1 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Large White Company candle lit on a wooden table -->
+                    <img src="https://pixabay.com/get/g1f4f0d8cf34e175f70884ad6c69705921bd99de1b555b1aad3170161138a5b9281aaeeb566ce91b73231ffe8768639150627170efee107eb24df6e974d771887_1280.jpg" 
+                         alt="White Company Winter Large Candle" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">White Company</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Winter Large Candle</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£60.00</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gift Item 2 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Geometric patterned duvet cover set on a modern oak bed with white and yellow accents -->
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Geometric Duvet Cover & Pillowcase Set" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Dunelm</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Geometric Duvet Cover Set</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£39.99</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gift Item 3 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Teal colored Le Creuset round casserole dish on a clean white background -->
+                    <img src="https://pixabay.com/get/ga06077d0608ec30b6e7bafb9e2199957da13936519093cdfb498f53bcd2aa55b0f41e66aae6977cf6fdde5247ecbfe60413e7d92633c5025c7587a5c3c4dc13c_1280.jpg" 
+                         alt="Le Creuset Round Casserole Dish" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Le Creuset</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Round Casserole Dish</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£235.00</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gift Item 4 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Elegant white tabletop vanity mirror with gold frame on a neutral background -->
+                    <img src="https://images.unsplash.com/photo-1611117775350-ac3950990985?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Pandora Tabletop Vanity Mirror" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Anthropologie</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Tabletop Vanity Mirror</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£48.00</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gift Item 5 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Silver De'Longhi espresso machine with a freshly brewed espresso cup next to it -->
+                    <img src="https://images.unsplash.com/photo-1519082274554-1ca37fb8abb7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="De'Longhi Espresso Machine" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Lakeland</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">De'Longhi Espresso Machine</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£529.99</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Popular Gifts Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Additional Gift 1 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Metal decorative lantern in vintage style -->
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Metal Lantern" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Dunelm</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Metal Lantern</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£25.00</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Gift 2 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Modern nest of three oak tables with black metal legs -->
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Alydar 3 Piece Nest of Tables" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Wayfair</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">3 Piece Nest of Tables</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£175.99</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Gift 3 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Retro baby blue Smeg electric kettle with silver handle -->
+                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Smeg Cordless Electric Kettle" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Amazon</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Smeg Electric Kettle</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£169.99</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Gift 4 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                    <!-- Black and silver Ooni outdoor pizza oven -->
+                    <img src="https://pixabay.com/get/gf48f46b546b71e013d9e89be82b0362c0f7d4dd5afecbf098fdc3a6ebb478cac96500610212f177e88bc4c2d6d22e3e1494bceb893322efdbfa15efdf0c4b2ba_1280.jpg" 
+                         alt="Ooni Koda 12 Gas Powered Pizza Oven" 
+                         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Ooni</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Gas Powered Pizza Oven</h3>
+                        <p class="text-2xl font-bold text-wedding-blue mb-3">£299.00</p>
+                        <button class="w-full bg-wedding-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to list
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-lg text-gray-600 mb-6">There are no costs to you or your friends and family.</p>
+                <button class="bg-wedding-blue text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 shadow-lg">
+                    Start for free
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PopularGifts -->
+
+    <!-- @COMPONENT: HowItWorks [3-step process explanation] -->
+    <!-- How It Works Section -->
+    <section class="py-20 bg-gradient-to-br from-soft-gray to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Build your custom wedding gift list in under 5 minutes</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Add gifts from any store, include a honeymoon fund or support a favourite cause, all with no fees or markups.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center group">
+                    <div class="bg-white rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                        <i class="fas fa-copy text-3xl text-wedding-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Copy</h3>
+                    <p class="text-gray-600 leading-relaxed">Find any gift from any online store and copy the web address</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="bg-white rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                        <i class="fas fa-paste text-3xl text-wedding-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Paste</h3>
+                    <p class="text-gray-600 leading-relaxed">Paste the link into your gift list and we'll do the rest</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="bg-white rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                        <i class="fas fa-check text-3xl text-wedding-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Done</h3>
+                    <p class="text-gray-600 leading-relaxed">Share your list with friends and family. No fees, no markups</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Gifts, funds, experiences & charity donations. All in one place.</h3>
+                <p class="text-lg text-gray-600 text-center mb-8">Whatever you fancy adding to your gift list, all we need is a web address.</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <span class="text-3xl font-bold text-wedding-blue">Copy. Paste. Done.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HowItWorks -->
+
+    <!-- @COMPONENT: CashFunds [honeymoon and cash fund features] -->
+    <!-- Cash Funds Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Zero-Fee cash funds for your registry</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Simply connect your PayPal.Me account to allow guests to contribute cash towards anything you desire with zero fees
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 shadow-lg">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-gray-900">Honeymoon Snorkeling</h3>
+                            <div class="bg-wedding-blue text-white px-4 py-2 rounded-full text-sm font-medium">
+                                Cash Fund
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>£50 contributed</span>
+                                <span>£160 Goal</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-wedding-blue to-cyan-500 h-3 rounded-full" style="width: 31.25%"></div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Help us create unforgettable memories exploring the beautiful coral reefs during our honeymoon in the Maldives.
+                        </p>
+                        
+                        <button class="w-full bg-wedding-blue text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300">
+                            Contribute to Fund
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <!-- Underwater scene with a small turtle swimming towards the camera with blue ocean and sunlight rays -->
+                    <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Sea turtle swimming underwater with sunlight rays" 
+                         class="rounded-2xl shadow-2xl w-full h-auto">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent rounded-2xl"></div>
+                    
+                    <!-- Snorkeling gear overlay -->
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <div class="bg-white/90 backdrop-blur rounded-lg p-4">
+                            <div class="flex items-center gap-3">
+                                <!-- Blue and pink snorkeling masks -->
+                                <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                                     alt="Snorkeling masks and gear" 
+                                     class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Snorkeling Adventure</h4>
+                                    <p class="text-sm text-gray-600">Professional gear included</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CashFunds -->
+
+    <!-- @COMPONENT: ThankYouManager [thank you card management system] -->
+    <!-- Thank You Manager Section -->
+    <section class="py-20 bg-gradient-to-br from-soft-gray to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Easy to use thank you manager</h2>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        We keep track of who has purchased your gift from your wedding registry, making it easy to know who to send your thank you cards to.
+                    </p>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Gift Purchases</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-wedding-blue rounded-full flex items-center justify-center text-white font-semibold">
+                                        BS
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Ben & Sarah</p>
+                                        <p class="text-sm text-gray-500">Le Creuset Casserole Dish</p>
+                                    </div>
+                                </div>
+                                <button class="bg-wedding-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                                    Mark as sent
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        RA
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Rachel Anderson</p>
+                                        <p class="text-sm text-gray-500">White Company Candle</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-green-600 text-sm font-medium">Thank you card sent</span>
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-wedding-pink rounded-full flex items-center justify-center text-white font-semibold">
+                                        JC
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Jake Cooper</p>
+                                        <p class="text-sm text-gray-500">Espresso Machine</p>
+                                    </div>
+                                </div>
+                                <button class="bg-wedding-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                                    Mark as sent
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <!-- Elegant wedding thank you card with beautiful calligraphy and floral designs -->
+                    <img src="https://pixabay.com/get/g8726cb0698240dbc4a97745f9e95bd3e1f657c955bc228ffd41a7ebb1f73df8c6d0904dee3c204f309d12156237600681160a316ac353bce93f5c846765215c8_1280.jpg" 
+                         alt="Wedding thank you cards with elegant calligraphy" 
+                         class="rounded-2xl shadow-2xl w-full h-auto">
+                    
+                    <div class="absolute -top-4 -right-4 bg-wedding-pink text-white rounded-full p-3 shadow-lg animate-bounce-gentle">
+                        <i class="fas fa-heart text-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ThankYouManager -->
+
+    <!-- @COMPONENT: FindGiftList [gift list finder functionality] -->
+    <!-- Find Gift List Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Find a Couple's Gift List</h2>
+            <p class="text-xl text-gray-600 mb-8">Search for a wedding gift list by the couple's names</p>
+            
+            <div class="bg-gradient-to-br from-soft-gray to-white rounded-2xl p-8 shadow-lg">
+                <form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
+                    <div class="flex-1">
+                        <input type="text" placeholder="Enter couple's names..." 
+                               class="w-full px-6 py-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-wedding-blue focus:border-transparent text-lg"
+                               data-implementation="Should validate input and search database">
+                    </div>
+                    <button type="submit" 
+                            class="bg-wedding-blue text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 shadow-lg">
+                        <i class="fas fa-search mr-2"></i>
+                        View gift list
+                    </button>
+                </form>
+                
+                <p class="text-gray-500 mt-4 text-sm">
+                    <i class="fas fa-lock mr-1"></i>
+                    Private lists require a password provided by the couple
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FindGiftList -->
+
+    <!-- @COMPONENT: ComparisonTable [features comparison with competitors] -->
+    <!-- Comparison Table Section -->
+    <section class="py-20 bg-gradient-to-br from-soft-gray to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What sets us apart?</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto mb-8">
+                    Data from The Telegraph shows some wedding gift lists charge guests up to twice the retail price for the same items. We don't believe in that. With our platform, your loved ones buy your gifts at the exact price you found from the retailer - no markups, no fees.
+                </p>
+                <p class="text-sm text-gray-500">
+                    Source: <a href="#" class="text-wedding-blue hover:underline">The Telegraph, 2019</a>
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-lg font-semibold text-gray-900">Features</th>
+                                <th class="px-6 py-4 text-center text-lg font-semibold text-gray-900">Other Gift Lists</th>
+                                <th class="px-6 py-4 text-center text-lg font-semibold text-wedding-blue">Marriage Gift List</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">Receive Your Gifts Without Delay</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">Add Items From Any Store</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">No Extra Costs For Guests</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">Zero Fee Honeymoon Funds</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">Free Personal Messages</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">No Pricey Add-Ons</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">No Commitments</td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-times text-red-500 text-xl"></i>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ComparisonTable -->
+
+    <!-- @COMPONENT: Testimonials [carousel of couple testimonials] -->
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Couples love what we do</h2>
+                <p class="text-xl text-gray-600">Don't just take our word for it. Trusted by 5000+ couples. Start your free UK wedding gift list today!</p>
+            </div>
+
+            <div class="relative" data-implementation="Implement testimonial carousel with smooth transitions">
+                <!-- @STATE: currentTestimonial:number = 0 -->
+                <div class="testimonial-carousel overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Testimonial 1 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
+                            <div class="flex items-center mb-4">
+                                <!-- Couple laying down in grass, bride in wedding dress, groom in smart shirt and beige trousers -->
+                                <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                                     alt="Alex & Nicki - couple in grass" 
+                                     class="w-16 h-16 rounded-full object-cover mr-4 shadow-md">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Alex & Nicki</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                "Fantastic website, thank you! We will certainly be recommending this to our friends that are next up."
+                            </p>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
+                            <div class="flex items-center mb-4">
+                                <!-- Bearded man in suit and blonde woman in wedding dress hugging with green background -->
+                                <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                                     alt="Ryan & Harriet - couple embracing" 
+                                     class="w-16 h-16 rounded-full object-cover mr-4 shadow-md">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Ryan & Harriet</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                "Thank you for making this part of our wedding so easy to manage. We got everything we asked for with no issues."
+                            </p>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
+                            <div class="flex items-center mb-4">
+                                <!-- Couple with pug on wedding day, both looking at dog, groom in beige suit, bride in white wedding dress -->
+                                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                                     alt="Jackson & Nykole - couple with dog" 
+                                     class="w-16 h-16 rounded-full object-cover mr-4 shadow-md">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Jackson & Nykole</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                "Marriage Gift List was the perfect solution for us! We were able to request donations towards our favorite charity."
+                            </p>
+                        </div>
+
+                        <!-- Testimonial 4 -->
+                        <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
+                            <div class="flex items-center mb-4">
+                                <!-- Newlyweds in formal attire by white car with 'Just Married' sign, ivy-covered brick mansion background -->
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" 
+                                     alt="Sam & Emma - formal wedding couple" 
+                                     class="w-16 h-16 rounded-full object-cover mr-4 shadow-md">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Sam & Emma</h4>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                "We were recommended Marriage gift list by a friend and have had a great experience using it! It's a lot more flexible than other gift registries."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="flex justify-center mt-8 gap-4">
+                    <button class="bg-gray-200 hover:bg-gray-300 rounded-full p-3 transition-colors duration-300">
+                        <i class="fas fa-chevron-left text-gray-600"></i>
+                    </button>
+                    <button class="bg-gray-200 hover:bg-gray-300 rounded-full p-3 transition-colors duration-300">
+                        <i class="fas fa-chevron-right text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Testimonials -->
+
+    <!-- @COMPONENT: FinalCTA [final call-to-action section] -->
+    <!-- Final CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-wedding-blue to-blue-700 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Create your wedding gift list in under 5 minutes</h2>
+            <p class="text-xl text-blue-100 mb-8">No fees or markups. Guests pay the same store prices.</p>
+            
+            <button class="bg-white text-wedding-blue px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 shadow-xl text-lg">
+                <i class="fas fa-heart mr-2"></i>
+                Create your list
+            </button>
+            
+            <div class="mt-8 flex justify-center items-center gap-8 text-blue-100">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Free forever</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>No hidden fees</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>5000+ happy couples</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FinalCTA -->
+
+    <!-- @COMPONENT: Footer [website footer with links and information] -->
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold text-wedding-blue mb-4">Marriage Gift List</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        The UK's leading wedding gift list service. Free to use, no markups, and trusted by thousands of couples.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-wedding-blue transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-wedding-blue transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-wedding-blue transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-wedding-blue transition-colors">
+                            <i class="fab fa-pinterest text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">How it Works</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Popular Gifts</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Find a List</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Marriage Gift List. All rights reserved. Made with <i class="fas fa-heart text-wedding-pink"></i> for couples everywhere.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add scroll effects for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('button.md\\:hidden');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    // TODO: Implement mobile menu toggle functionality
+                    console.log('Mobile menu toggle clicked');
+                });
+            }
+
+            // Form submissions
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement form submission logic
+                    console.log('Form submitted:', new FormData(this));
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
